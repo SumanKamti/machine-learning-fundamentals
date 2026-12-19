@@ -221,3 +221,19 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Locally trained models and generated profiling reports
+*.pkl
+*.joblib
+/02-logistic-regression/TodayReport.*
+/05-titanic-prediction/index.html
+/05-titanic-prediction/Titanic_Data_Profiling.html
+/06-employee-attrition/main_correlation.png
+
+# Local configuration and editor files
+.env.*
+!.env.example
+.vscode/
+.idea/
+.DS_Store
+Thumbs.db

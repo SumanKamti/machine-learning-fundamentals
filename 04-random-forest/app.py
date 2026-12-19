@@ -1,113 +1,51 @@
-import streamlit as st
+from pathlib import Path
+
 import pandas as pd
-import numpy as np
-from sklearn.linear_model import LinearRegression
-from sklearn.tree import DecisionTreeRegressor
+import streamlit as st
 from sklearn.ensemble import RandomForestRegressor
+from sklearn.linear_model import LinearRegression
+from sklearn.metrics import r2_score, root_mean_squared_error
 from sklearn.model_selection import train_test_split
-from sklearn.metrics import mean_squared_error
-from sklearn.metrics import accuracy_score
-from sklearn.metrics import r2_score
-from sklearn.metrics import mean_squared_error
-from math import sqrt
-import pickle
+from sklearn.tree import DecisionTreeRegressor
 
-def main():
-    st.title("Term Deposite")
-    st.sidebar.title("Term Deposite")
-    # st.markdown("Lets Detect Health insurance EMI")
-    # st.sidebar.markdown("Lets Detect Health insurance EMI")
+st.title("Term deposit regression")
+st.write("Explore regression on a binary target. The notebook compares classifiers separately.")
+data = pd.read_csv(Path(__file__).with_name("bank_1.csv"))
+x = data.drop(columns=["deposit", "duration"])
+y = data["deposit"].map({"yes": 1, "no": 0})
+x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.3, random_state=0)
+x_train = pd.get_dummies(x_train, drop_first=True, dtype=int)
+x_test = pd.get_dummies(x_test, drop_first=True, dtype=int).reindex(
+    columns=x_train.columns, fill_value=0
+)
 
-#---- load data---
-    st.cache(persist=True)
-    def load_data():
-        data=pd.read_csv("bank_1.csv")
-        return data
+choice = st.sidebar.selectbox("Regressor", ["Linear regression", "Decision tree", "Random forest"])
+if choice == "Linear regression":
+    model = LinearRegression()
+else:
+    params = {
+        "max_depth": st.sidebar.number_input("Maximum depth", 1, 100, 4),
+        "min_samples_split": st.sidebar.number_input("Minimum samples to split", 2, 1000, 2),
+        "min_samples_leaf": st.sidebar.number_input("Minimum samples per leaf", 1, 100, 1),
+        "random_state": 0,
+    }
+    if choice == "Decision tree":
+        model = DecisionTreeRegressor(**params)
+    else:
+        trees = st.sidebar.number_input("Number of trees", 1, 1000, 100)
+        model = RandomForestRegressor(n_estimators=trees, **params)
 
-    st.cache(persist=True)
-    def split(df):
-        x=pd.get_dummies(data=df,columns=["job", "marital", "education", "contact", "month", "poutcome",'default','housing','loan'],drop_first=True,dtype="int64")
-        x.drop(["deposit"],axis=1,inplace=True)
-        y=df["deposit"].map({"yes":1,"no":0})
-        #_________#
-        x_train,x_test,y_train,y_test=train_test_split(x,y,test_size=0.3,random_state=0)
-        return x_train,x_test,y_train,y_test
-    
-    df=load_data()
+if st.sidebar.button("Train and evaluate"):
+    model.fit(x_train, y_train)
+    predictions = model.predict(x_test)
+    st.subheader(choice)
+    left, right = st.columns(2)
+    left.metric("RMSE", f"{root_mean_squared_error(y_test, predictions):.4f}")
+    right.metric("R²", f"{r2_score(y_test, predictions):.4f}")
+    st.caption("Scores are regression estimates on a 0/1 target and may fall outside that range.")
+    st.dataframe(x_test.assign(estimate=predictions))
 
-    x_train,x_test,y_train,y_test = split(df)
-    Regressor=st.sidebar.selectbox("Regressor",("LR","DCT","RF"))
-
-    # DTC Hyper Parameters Set
-    if Regressor=="DCT":
-        st.sidebar.subheader("HyperParameters")
-        max_depth =st.sidebar.number_input("max_depth",1,100,step=1,key="max_depth")
-        min_samples_split = st.sidebar.number_input("min_samples_split",1,1000,step=1,key="min_samples_split")
-        min_samples_leaf=st.sidebar.number_input("min_samples_leaf",1,100,step=1,key="min_samples_leaf")
-    # Train Regressor
-    
-
-        if st.sidebar.button("Regressor",key="Regressor"):
-            st.subheader("Decision Tree Regressor")
-            dtr = DecisionTreeRegressor(max_depth=max_depth,min_samples_split=min_samples_split,min_samples_leaf=min_samples_leaf)
-            dtr.fit(x_train,y_train)
-            y_pred=dtr.predict(x_test)
-            acc=sqrt(mean_squared_error(y_pred,y_test))
-            result=dtr.predict(x_test)
-            st.write("Rmse:",acc)
-            st.write("RSquare:",r2_score(y_test,y_pred))
-            st.write("Input Parameters",x_test)
-            st.write("Term Deposite Chances",result)
-           
-            
-    # Random Forest 
-    if Regressor=="RF":
-        st.sidebar.subheader("HyperParameters")
-        max_depth =st.sidebar.number_input("max_depth",1,100,step=1,key="max_depth")
-        min_samples_split = st.sidebar.number_input("min_samples_split",1,1000,step=1,key="min_samples_split")
-        min_samples_leaf=st.sidebar.number_input("min_samples_leaf",1,100,step=1,key="min_samples_leaf")
-        n_estimators=st.sidebar.number_input("n_estimators",1,1000,key="n_estimators")
-    # Train Regressor
-       
-
-        if st.sidebar.button("Regressor",key="Regressor"):
-            st.subheader("Random Forest Regressor")
-            rf= RandomForestRegressor(max_depth=max_depth,min_samples_split=min_samples_split,
-                                       min_samples_leaf=min_samples_leaf,n_estimators=n_estimators)
-            rf.fit(x_train,y_train)
-            y_pred_rf=rf.predict(x_test)
-            acc1=sqrt(mean_squared_error(y_pred_rf,y_test))
-            result=rf.predict(x_test)
-            st.write("Rmse:",acc1)
-            st.write("RSquare:",r2_score(y_test,y_pred_rf))
-            st.write("Input Parameters",x_test)
-            st.write("Term Deposite Chances",result)
-            
-#      # Linear Regression 
-    if Regressor=="LR":
-        st.sidebar.subheader("HyperParameters")
-        st.sidebar.subheader("No Hyper Parameters are passed")
-       
-    # Train classifier
-       
-
-        if st.sidebar.button("Regressor",key="Regressor"):
-            st.subheader("Linear Regression")
-            lr = LinearRegression()
-            lr.fit(x_train,y_train)
-            y_pred_lr=lr.predict(x_test)
-            acc_lr=sqrt(mean_squared_error(y_pred_lr,y_test))
-            st.write("Rmse:",acc_lr)
-            st.write("RSquare:",r2_score(y_test,y_pred_lr))
-            st.write("Input Parameters",x_test)
-            st.write("Term Deposite Chances",y_pred_lr)
-            
-    if st.sidebar.checkbox("Show Training data",False):
-        st.subheader("Term Depsoite")
-        st.write(x_train)
-    if st.sidebar.checkbox("Show raw data",False):
-        st.subheader("Term Deposite")
-        st.write(df)
-
-if __name__ == '__main__':
-    main()
+if st.sidebar.checkbox("Show training features"):
+    st.dataframe(x_train)
+if st.sidebar.checkbox("Show raw data"):
+    st.dataframe(data)

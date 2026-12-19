@@ -1,32 +1,26 @@
-import streamlit as st
+from pathlib import Path
+
+import joblib
 import pandas as pd
-import numpy as np
-import pickle
+import streamlit as st
 
-clf = pickle.load(open("mymodel.pkl","rb"))
+st.title("Advertising sales estimate")
+model_path = Path(__file__).with_name("sales.joblib")
+if not model_path.exists():
+    st.info("Run sales.ipynb in this folder to create the model, then refresh.")
+    st.stop()
 
-def predict(data):
-    clf = pickle.load(open("mymodel.pkl","rb"))
-    return clf.predict(data)
+model, cutoff, median = joblib.load(model_path)
 
-st.title("Advertising Spends Prediction Using Machine Learning")
-st.markdown("This Model Identify Total Spends On Advertising")
+st.write("Set the three media budgets in the same units as Advertising.csv.")
+tv = st.slider("TV", 0.7, 296.4, 149.8)
+radio = st.slider("Radio", 0.0, 49.6, 22.9)
+newspaper = st.slider("Newspaper", 0.3, 114.0, 25.8)
 
-st.header("Advertising Spend On Various Media")
-col1,col2 = st.columns(2)
-
-with col1:
-    st.text("TV")
-    TV = st.slider("Advertising Spend on TV", 1.0, 10000.0, 0.5)
-    st.text("Radio")
-    Radio = st.slider("Advertising Spend on Radio", 1.0, 10000.0, 0.5)
-    st.text("NewsPaper")
-    NewsPaper = st.slider("Advertising Spend on NewsPaper", 1.0, 10000.0, 0.5)
-                          
-st.text('')
-if st.button("Sales Prediction"):
-    result= clf.predict(np.array([[TV,Radio,NewsPaper]]))
-    st.text(result[0])
-    
-st.markdown("Developed by Suman Kamti at NIELIT Daman")
-                  
+if st.button("Estimate sales"):
+    # Apply the same training-set rule used in sales.ipynb.
+    if newspaper > cutoff:
+        newspaper = median
+        st.caption("The model replaces extreme newspaper budgets with the training median.")
+    inputs = pd.DataFrame([{"tv": tv, "radio": radio, "newspaper": newspaper}])
+    st.metric("Estimated sales", f"{model.predict(inputs)[0]:.2f}")

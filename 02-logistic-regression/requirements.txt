@@ -1,5 +1,1 @@
-
-streamlit
-pandas
-scikit-learn
-joblib
+-r ../requirements.txt
