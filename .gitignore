@@ -237,3 +237,16 @@ __marimo__/
 .idea/
 .DS_Store
 Thumbs.db
+
+# Private datasets, local exports and source materials
+*.csv
+*.csv.*
+*.tsv
+*.xlsx
+*.parquet
+*.zip
+*.html
+/03-decision-tree/weather-fields.jpg
+/03-decision-tree/IMG-20240715-WA0021.jpg
+/06-employee-attrition/*Module*11*.ipynb
+/private-data/

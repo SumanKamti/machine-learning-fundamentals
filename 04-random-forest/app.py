@@ -10,7 +10,12 @@ from sklearn.tree import DecisionTreeRegressor
 
 st.title("Term deposit regression")
 st.write("Explore regression on a binary target. The notebook compares classifiers separately.")
-data = pd.read_csv(Path(__file__).with_name("bank_1.csv"))
+source = Path(__file__).with_name("bank_1.csv")
+if not source.is_file():
+    st.info("Place an authorized copy of bank_1.csv beside app.py. See DATA.md for the required columns.")
+    st.stop()
+
+data = pd.read_csv(source)
 x = data.drop(columns=["deposit", "duration"])
 y = data["deposit"].map({"yes": 1, "no": 0})
 x_train, x_test, y_train, y_test = train_test_split(x, y, test_size=0.3, random_state=0)
@@ -43,9 +48,3 @@ if st.sidebar.button("Train and evaluate"):
     left.metric("RMSE", f"{root_mean_squared_error(y_test, predictions):.4f}")
     right.metric("R²", f"{r2_score(y_test, predictions):.4f}")
     st.caption("Scores are regression estimates on a 0/1 target and may fall outside that range.")
-    st.dataframe(x_test.assign(estimate=predictions))
-
-if st.sidebar.checkbox("Show training features"):
-    st.dataframe(x_train)
-if st.sidebar.checkbox("Show raw data"):
-    st.dataframe(data)

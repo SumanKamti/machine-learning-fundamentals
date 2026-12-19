@@ -44,7 +44,7 @@ flowchart LR
 
 The notebooks use pandas and NumPy for data preparation, Matplotlib and seaborn for plots, and scikit-learn for modeling. JupyterLab runs the notebooks. Streamlit runs the demos.
 
-From the repository root, use Python 3.11 and PowerShell.
+You can review the results without downloading data. To run a project, follow the [local data setup](DATA.md) first. Then use Python 3.11 and PowerShell from the repository root.
 
 ```powershell
 python -m venv .venv
@@ -76,11 +76,11 @@ Projects 01, 02, 03, 05 and 06 save a local `.joblib` file. Use only models you 
 requirements.txt          Shared Python dependencies
 ```
 
-Each folder also contains its data, README, figures, app and a requirements file that references the [shared dependencies](requirements.txt).
+Each folder also contains its README, figures, app and a requirements file that references the [shared dependencies](requirements.txt).
 
 ## Data and reuse
 
-The repository does not document redistribution terms for the CSVs, weather reference image or employee course materials. Confirm permission before sharing them. The Titanic files include historical passenger names and tickets. The employee files contain IDs and demographic and workplace attributes. Treat those records as potentially sensitive.
+This portfolio shares code, aggregate evaluation results and figures. The original datasets and third-party teaching materials are excluded because redistribution terms could not be verified. See [required inputs and privacy guidance](DATA.md).
 
 ## Author
 

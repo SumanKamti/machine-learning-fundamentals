@@ -6,7 +6,7 @@ Which campaign records correspond to a subscription? A random forest combines de
 
 ## Data and method
 
-[bank_1.csv](bank_1.csv) has 11,162 records. The target `deposit` contains 5,289 yes and 5,873 no responses. The notebook checks missing values and class counts. It uses customer, account, loan and campaign fields and excludes final call duration to avoid using information unavailable before the call ends.
+`bank_1.csv` has 11,162 records. The target `deposit` contains 5,289 yes and 5,873 no responses. The notebook checks missing values and class counts. It uses customer, account, loan and campaign fields and excludes final call duration to avoid using information unavailable before the call ends.
 
 The notebook maps yes/no values to 1/0 and aligns category indicators to the training columns. Logistic regression also uses standardized features. All classifiers use 8,929 training and 2,233 test rows (seed 2).
 
@@ -24,7 +24,7 @@ The forest led on this split. The notebook also reports precision and recall for
 
 ## Run locally
 
-Follow the [environment setup](../README.md#run-locally). From the repository root, open [deposits.ipynb](deposits.ipynb) in JupyterLab and run all cells. The app trains independently on a 70/30 split (seed 0). It preserves the separate regression exercise on the 0/1 target and reports RMSE and R². Its scores are not calibrated probabilities.
+Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [deposits.ipynb](deposits.ipynb) in JupyterLab and run all cells. The app trains independently on a 70/30 split (seed 0). It preserves the separate regression exercise on the 0/1 target and reports RMSE and R². Its scores are not calibrated probabilities.
 
 ```powershell
 python -m streamlit run 04-random-forest/app.py

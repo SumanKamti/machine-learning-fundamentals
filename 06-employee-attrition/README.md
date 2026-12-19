@@ -22,13 +22,13 @@ All three models had higher squared error than predicting the holdout mean. The 
 
 The [linear exercise](employee-baseline.ipynb) keeps complete rows and uses a different 55% holdout (seed 1). It scored RMSE 0.1808 and R² −0.0060. It then predicts each unlabeled row separately. Those 3,000 estimates cannot be evaluated without labels.
 
-**Data caution.** The source files include employee IDs, personal attributes and workplace details. Verify their origin and sharing permission before publication.
+**Data caution.** The notebooks read only the model inputs and training target. Leave employee IDs and unrelated personal fields out of local extracts.
 
 ![Numeric correlations including the attrition rate in the last row](analysis.png)
 
 ## Run locally
 
-Follow the [environment setup](../README.md#run-locally). From the repository root, open [attrition.ipynb](attrition.ipynb) in JupyterLab and run all cells. The app loads `attrition.joblib` and accepts all eleven inputs.
+Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [attrition.ipynb](attrition.ipynb) in JupyterLab and run all cells. The app loads `attrition.joblib` and accepts all eleven inputs.
 
 ```powershell
 python -m streamlit run 06-employee-attrition/app.py
