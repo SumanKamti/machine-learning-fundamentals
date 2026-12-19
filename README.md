@@ -11,7 +11,7 @@ Six supervised learning projects built with Python. Each project includes a work
 | [01 · Advertising sales](01-linear-regression/) | Advertising · 200 rows | Sales | Multiple linear regression | RMSE 1.4844 · R² 0.9288 |
 | [02 · Titanic survival](02-logistic-regression/) | Titanic · 891 passengers | Survival | Logistic regression with family size | 81.56% accuracy |
 | [03 · Afternoon humidity](03-decision-tree/) | Daily weather · 1,095 days | Relative humidity at 3 pm | Depth-four regression tree | R² 0.7819 |
-| [04 · Term deposits](04-random-forest/) | Bank marketing · 11,162 records | Subscription | Random forest classifier | 73.89% accuracy |
+| [04 · Term deposits](04-random-forest/) | UCI Bank Marketing · 4,521 records | Subscription | Random forest classifier | 90.61% accuracy · 16.48% subscriber recall |
 | [05 · Titanic model comparison](05-titanic-prediction/) | Titanic · 891 passengers | Survival | Decision tree / random forest | 79.89% / 79.33% accuracy |
 | [06 · Employee attrition](06-employee-attrition/) | Employee training data · 7,000 rows | Attrition rate | Linear regression / random forest | R² −0.0004 / −0.0606 |
 
@@ -44,25 +44,25 @@ flowchart LR
 
 The notebooks use pandas and NumPy for data preparation, Matplotlib and seaborn for plots, and scikit-learn for modeling. JupyterLab runs the notebooks. Streamlit runs the demos.
 
-You can review the results without downloading data. To run a project, follow the [local data setup](DATA.md) first. Then use Python 3.11 and PowerShell from the repository root.
+Use Python 3.11. The first run downloads the required [datasets](DATA.md) automatically. Apps train on launch, so you can start with either an app or a notebook.
 
 ```powershell
+git clone https://github.com/SumanKamti/machine-learning-fundamentals.git
+cd machine-learning-fundamentals
 python -m venv .venv
 .\.venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
-python -m jupyterlab
 ```
 
-On macOS or Linux, activate the environment with `source .venv/bin/activate`. Open a project’s main notebook in JupyterLab and run all cells in order. The optional grid searches are off by default.
+On macOS or Linux, use `python3` to create the environment and `source .venv/bin/activate` to activate it.
 
-For example, run [sales.ipynb](01-linear-regression/sales.ipynb), then start its app in a second terminal from the repository root.
+| To run | Command from the repository root |
+| --- | --- |
+| A Streamlit app | `python -m streamlit run 01-linear-regression/app.py` |
+| Any notebook | `python -m jupyterlab`, then open a notebook and run all cells |
+| All downloads in advance | `python portfolio_data.py` |
 
-```powershell
-.\.venv\Scripts\Activate.ps1
-python -m streamlit run 01-linear-regression/app.py
-```
-
-Projects 01, 02, 03, 05 and 06 save a local `.joblib` file. Use only models you trained yourself. Project 04 trains in the app.
+Replace the example folder with any project below. The first launch requires internet access unless the data is already cached. Optional grid searches are disabled by default.
 
 ## Repository structure
 
@@ -73,6 +73,7 @@ Projects 01, 02, 03, 05 and 06 save a local `.joblib` file. Use only models you 
 04-random-forest/         deposits.ipynb
 05-titanic-prediction/    survival-comparison.ipynb
 06-employee-attrition/    attrition.ipynb · employee-baseline.ipynb
+portfolio_data.py         Shared dataset downloads and cache
 requirements.txt          Shared Python dependencies
 ```
 
@@ -80,7 +81,7 @@ Each folder also contains its README, figures, app and a requirements file that 
 
 ## Data and reuse
 
-This portfolio shares code, aggregate evaluation results and figures. The original datasets and third-party teaching materials are excluded because redistribution terms could not be verified. See [required inputs and privacy guidance](DATA.md).
+See [data sources and reuse terms](DATA.md) for attribution, download details and troubleshooting. Data and fitted models stay local.
 
 ## Author
 

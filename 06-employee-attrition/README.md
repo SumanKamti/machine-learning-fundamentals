@@ -6,7 +6,7 @@ Can the selected employee attributes explain variation in `Attrition_rate`? This
 
 ## Data and method
 
-The Module 11 files contain 7,000 labeled and 3,000 unlabeled rows. The notebook checks missing values, distributions and numeric correlations. It selects education, service time, time since promotion, growth, travel, post level and five coded fields (`VAR1`, `VAR3`, `VAR5`, `VAR6`, `VAR7`). The files do not explain those codes.
+The HackerEarth practice files contain 7,000 labeled and 3,000 unlabeled rows. The notebook checks missing values, distributions and numeric correlations. It selects education, service time, time since promotion, growth, travel, post level and five coded fields (`VAR1`, `VAR3`, `VAR5`, `VAR6`, `VAR7`). The files do not explain those codes.
 
 The main split uses 5,600 training and 1,400 test rows (seed 52). The training mean fills the 144 missing service times across both partitions. Employee IDs are excluded from training.
 
@@ -28,7 +28,7 @@ The [linear exercise](employee-baseline.ipynb) keeps complete rows and uses a di
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [attrition.ipynb](attrition.ipynb) in JupyterLab and run all cells. The app loads `attrition.joblib` and accepts all eleven inputs.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [attrition.ipynb](attrition.ipynb) in JupyterLab and run all cells. The app trains the random forest on launch. You can run it independently from the repository root.
 
 ```powershell
 python -m streamlit run 06-employee-attrition/app.py

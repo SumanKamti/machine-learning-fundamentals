@@ -250,3 +250,6 @@ Thumbs.db
 /03-decision-tree/IMG-20240715-WA0021.jpg
 /06-employee-attrition/*Module*11*.ipynb
 /private-data/
+
+# Downloaded teaching datasets
+/.data/

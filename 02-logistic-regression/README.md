@@ -6,7 +6,7 @@ Can passenger details and family size help classify survival? Logistic regressio
 
 ## Data and method
 
-`titanic_train.csv` contains 891 passengers. The target `Survived` has 342 positive and 549 negative examples. The notebook checks missing values and passenger class counts, then excludes names, tickets, IDs and the sparsely populated cabin field.
+Seaborn’s `titanic.csv` contains 891 passengers. The target `survived` has 342 positive and 549 negative examples. The notebook checks missing values and passenger class counts, using only the selected inputs and target. The loader excludes the derived `alive` column to prevent target leakage.
 
 Family size equals siblings or spouses plus parents or children plus the passenger. The model also uses age, fare, class, sex and boarding port. After splitting 712 training and 179 test rows (seed 12), the notebook fills missing ages with 28 and missing ports with Southampton, both learned from training rows. Indicator encoding produces eight inputs.
 
@@ -20,7 +20,7 @@ Relatives may appear on both sides of the random split. [Project 05](../05-titan
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [survival-logistic.ipynb](survival-logistic.ipynb) in JupyterLab and run all cells. The app uses `survival-logistic.joblib`.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [survival-logistic.ipynb](survival-logistic.ipynb) in JupyterLab and run all cells. The app trains logistic regression on launch. You can run it independently from the repository root.
 
 ```powershell
 python -m streamlit run 02-logistic-regression/app.py

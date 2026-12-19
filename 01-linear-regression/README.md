@@ -26,7 +26,7 @@ Linear regression had the smallest error on this split. The sample is small, and
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [sales.ipynb](sales.ipynb) in JupyterLab and run all cells. The app loads the linear model and its newspaper cutoff and median from `sales.joblib`.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [sales.ipynb](sales.ipynb) in JupyterLab and run all cells. The app trains the linear model and calculates the newspaper cutoff on launch. You can run it independently from the repository root.
 
 ```powershell
 python -m streamlit run 01-linear-regression/app.py

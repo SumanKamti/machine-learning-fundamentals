@@ -6,7 +6,7 @@ How do a linear boundary, a single tree and a forest compare on the same five pa
 
 ## Data and method
 
-`titanic_train.csv` contains 891 passengers. The model predicts `Survived` from passenger class, sex, age, fare and boarding port. The notebook checks missing values and plots training distributions and correlations.
+Seaborn’s `titanic.csv` contains 891 passengers. The model predicts `survived` from passenger class, sex, age, fare and boarding port. The notebook checks missing values and plots training distributions and correlations.
 
 The split matches [Project 02](../02-logistic-regression/) with 712 training rows and 179 test rows (seed 12). The training median age and most frequent port fill gaps. Male and female map to 0 and 1. Cherbourg, Queenstown and Southampton map to 0, 1 and 2. These port codes impose an arbitrary order, which can affect the models.
 
@@ -24,7 +24,7 @@ One passenger separates the two tree models. A single split gives little evidenc
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [survival-comparison.ipynb](survival-comparison.ipynb) in JupyterLab and run all cells. The app retains the original random forest choice and loads `survival-comparison.joblib`.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [survival-comparison.ipynb](survival-comparison.ipynb) in JupyterLab and run all cells. The app trains the random forest on launch. You can run it independently from the repository root.
 
 ```powershell
 python -m streamlit run 05-titanic-prediction/app.py

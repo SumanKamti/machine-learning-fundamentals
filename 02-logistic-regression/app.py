@@ -1,16 +1,36 @@
+import sys
 from pathlib import Path
 
-import joblib
 import pandas as pd
 import streamlit as st
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+
+root = str(Path(__file__).resolve().parents[1])
+if root not in sys.path:
+    sys.path.insert(0, root)
+from portfolio_data import load_data
+
+
+@st.cache_resource
+def train_model():
+    data = load_data("titanic")
+    x = data[["pclass", "sex", "age", "fare", "embarked"]].copy()
+    y = data["survived"].map({0: "Not Survived", 1: "Survived"})
+    x["familysize"] = data.sibsp + data.parch + 1
+    x["pclass"] = x["pclass"].astype(object)
+    train, _, labels, _ = train_test_split(x, y, test_size=0.2, random_state=12)
+    train = train.fillna({"age": train.age.median(), "embarked": train.embarked.mode().iloc[0]})
+    train = pd.get_dummies(train, drop_first=True, dtype=int)
+    return LogisticRegression(max_iter=1000).fit(train, labels)
+
 
 st.title("Titanic survival")
-model_path = Path(__file__).with_name("survival-logistic.joblib")
-if not model_path.exists():
-    st.info("Run survival-logistic.ipynb in this folder to create the model, then refresh.")
+try:
+    model = train_model()
+except RuntimeError as exc:
+    st.error(str(exc))
     st.stop()
-
-model = joblib.load(model_path)
 
 st.caption("Logistic regression with family size")
 left, right = st.columns(2)

@@ -1,16 +1,33 @@
+import sys
 from pathlib import Path
 
-import joblib
 import pandas as pd
 import streamlit as st
+from sklearn.model_selection import train_test_split
+from sklearn.ensemble import RandomForestRegressor
+
+root = str(Path(__file__).resolve().parents[1])
+if root not in sys.path:
+    sys.path.insert(0, root)
+from portfolio_data import load_data, EMPLOYEE_FEATURES
+
+
+@st.cache_resource
+def train_model():
+    data = load_data("employee")
+    train, _, labels, _ = train_test_split(
+        data[EMPLOYEE_FEATURES], data.Attrition_rate, test_size=0.2, random_state=52
+    )
+    forest = RandomForestRegressor(min_samples_leaf=2, min_samples_split=5, random_state=52)
+    return forest.fit(train.fillna(train.mean()), labels)
+
 
 st.title("Employee attrition rate")
-model_path = Path(__file__).with_name("attrition.joblib")
-if not model_path.exists():
-    st.info("Run attrition.ipynb in this folder to create the model, then refresh.")
+try:
+    model = train_model()
+except RuntimeError as exc:
+    st.error(str(exc))
     st.stop()
-
-model = joblib.load(model_path)
 
 st.caption("Regression exercise only. The forest performed worse than the holdout mean.")
 left, right = st.columns(2)

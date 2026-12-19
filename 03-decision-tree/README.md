@@ -24,7 +24,7 @@ The depth-four tree had the highest holdout R². Its first split uses morning hu
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [humidity.ipynb](humidity.ipynb) in JupyterLab and run all cells. The app loads the depth-four tree from `humidity.joblib`.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [humidity.ipynb](humidity.ipynb) in JupyterLab and run all cells. The app trains the depth-four tree on launch. You can run it independently from the repository root.
 
 ```powershell
 python -m streamlit run 03-decision-tree/app.py

@@ -6,25 +6,26 @@ Which campaign records correspond to a subscription? A random forest combines de
 
 ## Data and method
 
-`bank_1.csv` has 11,162 records. The target `deposit` contains 5,289 yes and 5,873 no responses. The notebook checks missing values and class counts. It uses customer, account, loan and campaign fields and excludes final call duration to avoid using information unavailable before the call ends.
+The [UCI Bank Marketing sample](../DATA.md) has 4,521 records. The loader renames `y` to `deposit`. There are 521 yes and 4,000 no responses. The notebook checks missing values and class counts. It uses customer, account, loan and campaign fields and excludes final call duration to avoid using information unavailable before the call ends.
 
-The notebook maps yes/no values to 1/0 and aligns category indicators to the training columns. Logistic regression also uses standardized features. All classifiers use 8,929 training and 2,233 test rows (seed 2).
+The notebook maps yes/no values to 1/0 and aligns category indicators to the training columns. Logistic regression also uses standardized features. All classifiers use 3,616 training and 905 test rows (seed 2).
 
 ## Holdout results
 
-| Classifier | Accuracy |
-| --- | ---: |
-| Logistic regression | 70.89% |
-| Decision tree | 63.10% |
-| Random forest, 350 trees | 73.89% |
+| Classifier | Accuracy | Subscriber recall |
+| --- | ---: | ---: |
+| Always predict no | 89.94% | 0.00% |
+| Logistic regression | 91.05% | 18.68% |
+| Decision tree | 85.64% | 23.08% |
+| Random forest, 350 trees | 90.61% | 16.48% |
 
-The forest led on this split. The notebook also reports precision and recall for a separate default forest. Campaign counts and contact timing still require care if the goal is to score clients before any outreach.
+The forest identified only 15 of 91 subscribers. Logistic regression had the highest accuracy, while the decision tree found the most subscribers. The notebook also reports a separate default forest before the comparison.
 
-![Accuracy of the three classifiers without call duration](analysis.png)
+![Accuracy and subscriber recall without call duration](analysis.png)
 
 ## Run locally
 
-Provide the [local input files](../DATA.md) and follow the [environment setup](../README.md#run-locally). From the repository root, open [deposits.ipynb](deposits.ipynb) in JupyterLab and run all cells. The app trains independently on a 70/30 split (seed 0). It preserves the separate regression exercise on the 0/1 target and reports RMSE and R². Its scores are not calibrated probabilities.
+Follow the [environment setup](../README.md#run-locally). The [data](../DATA.md) downloads automatically. Open [deposits.ipynb](deposits.ipynb) in JupyterLab and run all cells. The app trains independently on a 70/30 split (seed 0). It preserves the separate regression exercise on the 0/1 target and reports RMSE and R². Its scores are not calibrated probabilities.
 
 ```powershell
 python -m streamlit run 04-random-forest/app.py

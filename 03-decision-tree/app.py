@@ -1,16 +1,32 @@
+import sys
 from pathlib import Path
 
-import joblib
 import pandas as pd
 import streamlit as st
+from sklearn.model_selection import train_test_split
+from sklearn.tree import DecisionTreeRegressor
+
+root = str(Path(__file__).resolve().parents[1])
+if root not in sys.path:
+    sys.path.insert(0, root)
+from portfolio_data import load_data
+
+
+@st.cache_resource
+def train_model():
+    data = load_data("weather")
+    x = data.drop(columns=["number", "relative_humidity_3pm"])
+    train, _, labels, _ = train_test_split(x, data.relative_humidity_3pm, test_size=0.2, random_state=2)
+    tree = DecisionTreeRegressor(max_depth=4, random_state=2)
+    return tree.fit(train.fillna(train.median()), labels)
+
 
 st.title("Afternoon humidity")
-model_path = Path(__file__).with_name("humidity.joblib")
-if not model_path.exists():
-    st.info("Run humidity.ipynb in this folder to create the model, then refresh.")
+try:
+    model = train_model()
+except RuntimeError as exc:
+    st.error(str(exc))
     st.stop()
-
-model = joblib.load(model_path)
 
 st.write("Enter the 9 am weather readings to estimate relative humidity at 3 pm.")
 left, right = st.columns(2)
